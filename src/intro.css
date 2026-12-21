@@ -1,0 +1,164 @@
+/* ---------- domain expansion: infinite void ---------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #02040c;
+  cursor: crosshair;
+  transition: opacity .8s ease;
+}
+.intro.out { opacity: 0; pointer-events: none; }
+.intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* fallback when WebGL is unavailable */
+.intro.no-gl {
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0, #bfe3ff 1.5%, rgba(60, 120, 255, .55) 9%, rgba(110, 50, 230, .3) 28%, transparent 55%),
+    #02040c;
+}
+
+/* ---------- title ---------- */
+.intro-text {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 14vh;
+  text-align: center;
+  color: #fff;
+  pointer-events: none;
+  animation: introTextOut 1.6s ease 7.5s forwards;
+}
+.intro.leaving .intro-text { animation: introTextOut .5s ease forwards; }
+
+.label, .en, .hint, .enter { font-family: var(--display); text-transform: uppercase; }
+
+.label {
+  font-size: clamp(.7rem, 1.1vw, .9rem);
+  font-weight: 500;
+  letter-spacing: .55em;
+  padding-left: .55em;
+  color: rgba(190, 220, 255, .75);
+  animation: introUp 1.2s cubic-bezier(.2, .8, .2, 1) .5s both;
+}
+
+.kanji {
+  margin-top: 1.1rem;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 10vw, 8.5rem);
+  line-height: 1;
+  letter-spacing: .25em;
+  padding-left: .25em;
+  background: linear-gradient(100deg, #fff 20%, #bfe6ff 40%, #e6d4ff 55%, #fff 75%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(110, 190, 255, .7)) drop-shadow(0 0 60px rgba(70, 120, 255, .45));
+  animation:
+    kanjiIn 1.6s cubic-bezier(.16, .9, .2, 1) 1.6s both,
+    sheen 6s linear 3.2s infinite;
+}
+
+.en {
+  margin-top: 1.4rem;
+  font-size: clamp(.85rem, 1.8vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: .9em;
+  padding-left: .9em;
+  color: #e9f3ff;
+  text-shadow: 0 0 18px rgba(120, 190, 255, .8);
+  animation: introSpread 1.8s cubic-bezier(.2, .8, .2, 1) 2.7s both;
+}
+
+/* ---------- enter ---------- */
+.enter-wrap {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 4.5vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .9rem;
+  animation: introUp 1.2s cubic-bezier(.2, .8, .2, 1) 4.2s both;
+}
+.intro.leaving .enter-wrap { animation: introTextOut .4s ease forwards; }
+
+.enter {
+  appearance: none;
+  cursor: pointer;
+  padding: .85rem 2.6rem .85rem 3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(180, 215, 255, .35);
+  background: rgba(120, 170, 255, .06);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .45em;
+  box-shadow: 0 0 0 0 rgba(120, 190, 255, .0), inset 0 0 20px rgba(120, 190, 255, .08);
+  transition: border-color .4s, background .4s, box-shadow .5s, letter-spacing .5s cubic-bezier(.2, .8, .2, 1);
+}
+.enter:hover, .enter:focus-visible {
+  border-color: rgba(200, 230, 255, .85);
+  background: rgba(120, 170, 255, .14);
+  letter-spacing: .6em;
+  box-shadow: 0 0 40px 4px rgba(110, 180, 255, .35), inset 0 0 24px rgba(140, 200, 255, .2);
+}
+.enter:focus-visible { outline: 2px solid #bfe3ff; outline-offset: 4px; }
+
+.hint {
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .3em;
+  color: rgba(180, 205, 240, .45);
+}
+
+@keyframes kanjiIn {
+  0%   { opacity: 0; filter: blur(24px); transform: scale(1.35); letter-spacing: .6em; }
+  60%  { opacity: 1; }
+  100% { opacity: 1; transform: none; letter-spacing: .25em;
+         filter: drop-shadow(0 0 22px rgba(110, 190, 255, .7)) drop-shadow(0 0 60px rgba(70, 120, 255, .45)); }
+}
+@keyframes sheen { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@keyframes introUp {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes introSpread {
+  from { opacity: 0; letter-spacing: .2em; filter: blur(8px); }
+  to { opacity: 1; letter-spacing: .9em; filter: blur(0); }
+}
+@keyframes introTextOut { to { opacity: 0; filter: blur(12px); transform: scale(.97); } }
+
+@media (hover: none) { .intro { cursor: auto; } }
+
+/* ---------- footer replay button ---------- */
+.foot { display: flex; justify-content: space-between; align-items: center; }
+.foot button {
+  appearance: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: .9rem;
+  color: var(--ink-soft);
+  border-bottom: 2px solid transparent;
+  transition: border-color .25s;
+}
+.foot button:hover { border-color: var(--cobalt); }
+
+/* hero letters wait for the intro to finish before rising */
+html:not(.ready) .name .ch { animation-play-state: paused; }
+
+/* short names like "qxl" get a much bigger hero */
+.name[data-short] { font-size: clamp(7rem, 38vw, 28rem); }
+.name[data-short] .ch:nth-child(2) {
+  background: linear-gradient(180deg, #bfe3ff 0%, var(--blue) 45%, var(--violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 30px rgba(74, 168, 255, .55));
+}
